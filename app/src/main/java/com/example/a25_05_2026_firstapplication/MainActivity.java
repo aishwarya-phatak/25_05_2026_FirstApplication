@@ -3,27 +3,31 @@ package com.example.a25_05_2026_firstapplication;
 import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.LinearLayoutCompat;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+
+    LinearLayoutCompat linearLayoutCompat;
+    TextView welcomeTextView;
+    TextView displayStudentNameTextView;
+    EditText usernameEditText;
+    EditText passwordEditText;
+    Button btnSubmit;
 
     @SuppressLint("ResourceAsColor")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        LinearLayoutCompat linearLayoutCompat = new
+        linearLayoutCompat = new
                 LinearLayoutCompat(this);
 
         LinearLayoutCompat.LayoutParams layoutParamsForContainer = new
@@ -43,43 +47,65 @@ public class MainActivity extends AppCompatActivity {
                 ViewGroup.LayoutParams.WRAP_CONTENT
         );
 
-        TextView welcomeTextView = new TextView(this);
+        welcomeTextView = new TextView(this);
         welcomeTextView.setText("Welcome To Android!");
         welcomeTextView.setTextSize(20.0f);
         welcomeTextView.setLayoutParams(layoutParamsForViews);
 
         linearLayoutCompat.addView(welcomeTextView);
 
-        TextView displayStudentName = new TextView(this);
-        displayStudentName.setLayoutParams(layoutParamsForViews);
-        displayStudentName.setTextSize(20.0f);
-        displayStudentName.setText("Welcome To Bitcode!");
-        displayStudentName.setTextColor(R.color.black);
-        
-        linearLayoutCompat.addView(displayStudentName);
+        displayStudentNameTextView = new TextView(this);
+        displayStudentNameTextView.setLayoutParams(layoutParamsForViews);
+        displayStudentNameTextView.setTextSize(20.0f);
+        displayStudentNameTextView.setText("Welcome To Bitcode!");
+        displayStudentNameTextView.setTextColor(R.color.black);
 
-        EditText usernameEditText = new EditText(this);
+        linearLayoutCompat.addView(displayStudentNameTextView);
+
+        usernameEditText = new EditText(this);
         usernameEditText.setLayoutParams(layoutParamsForViews);
         usernameEditText.setHint("Enter username ");
         usernameEditText.setTextColor(R.color.black);
 
         linearLayoutCompat.addView(usernameEditText);
 
-        EditText passwordEditText = new EditText(this);
-
+        passwordEditText = new EditText(this);
         passwordEditText.setTextColor(R.color.black);
         passwordEditText.setHint("Enter password");
         passwordEditText.setLayoutParams(layoutParamsForViews);
 
         linearLayoutCompat.addView(passwordEditText);
 
-        Button btnSubmit = new Button(this);
+        btnSubmit = new Button(this);
         btnSubmit.setText("Submit");
         btnSubmit.setTextColor(R.color.black);
         btnSubmit.setLayoutParams(layoutParamsForViews);
 
         linearLayoutCompat.addView(btnSubmit);
 
+        MyBtnClickListener myBtnClickListener = new MyBtnClickListener();
+        btnSubmit.setOnClickListener(myBtnClickListener);
         setContentView(linearLayoutCompat);
+    }
+
+    //way 1 -- of attaching listener
+    class MyBtnClickListener implements View.OnClickListener{
+        @Override
+        public void onClick(View view) {
+            if (usernameEditText.getText().toString().equals("Aishwarya") &&
+                    (passwordEditText.getText().toString().equals("Aishwarya@1234"))){
+                displayStudentNameTextView.setText("Welcome " +
+                        usernameEditText.getText().toString());
+
+                Toast.makeText(MainActivity.this,
+                                "Login Success!",
+                                Toast.LENGTH_LONG)
+                        .show();
+            }else{
+                Toast.makeText(MainActivity.this, "Login Unsuccessful!",
+                        Toast.LENGTH_SHORT)
+                        .show();
+            }
+        }
     }
 }
