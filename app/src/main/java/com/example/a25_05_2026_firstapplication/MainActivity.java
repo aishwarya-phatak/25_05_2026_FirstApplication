@@ -38,7 +38,7 @@ public class MainActivity extends AppCompatActivity {
 
         linearLayoutCompat.setLayoutParams(layoutParamsForContainer);
         linearLayoutCompat.setOrientation(LinearLayoutCompat.VERTICAL);
-        linearLayoutCompat.setPadding(20,20,20,20);
+        linearLayoutCompat.setPadding(20, 20, 20, 20);
         linearLayoutCompat.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.CENTER_VERTICAL);
 
         LinearLayoutCompat.LayoutParams layoutParamsForViews = new
@@ -84,16 +84,18 @@ public class MainActivity extends AppCompatActivity {
         linearLayoutCompat.addView(btnSubmit);
 
         MyBtnClickListener myBtnClickListener = new MyBtnClickListener();
+
+        //way 1 -- attaching listener
         btnSubmit.setOnClickListener(myBtnClickListener);
         setContentView(linearLayoutCompat);
     }
 
     //way 1 -- of attaching listener
-    class MyBtnClickListener implements View.OnClickListener{
+    class MyBtnClickListener implements View.OnClickListener {
         @Override
         public void onClick(View view) {
             if (usernameEditText.getText().toString().equals("Aishwarya") &&
-                    (passwordEditText.getText().toString().equals("Aishwarya@1234"))){
+                    (passwordEditText.getText().toString().equals("Aishwarya@1234"))) {
                 displayStudentNameTextView.setText("Welcome " +
                         usernameEditText.getText().toString());
 
@@ -101,9 +103,9 @@ public class MainActivity extends AppCompatActivity {
                                 "Login Success!",
                                 Toast.LENGTH_LONG)
                         .show();
-            }else{
+            } else {
                 Toast.makeText(MainActivity.this, "Login Unsuccessful!",
-                        Toast.LENGTH_SHORT)
+                                Toast.LENGTH_SHORT)
                         .show();
             }
         }

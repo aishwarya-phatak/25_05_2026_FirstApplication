@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme._25_05_2026_FirstApplication">
         <activity
-            android:name=".SecondActivity"
+            android:name=".DashboardActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
